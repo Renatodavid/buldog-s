@@ -1,0 +1,158 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 23, 0.8);
+  backdrop-filter: blur(12px);
+}
+
+.modal-content {
+  width: min(92vw, 420px);
+  padding: 2rem 1.5rem 1.5rem;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(14, 19, 32, 1) 0%, rgba(7, 12, 22, 0.98) 100%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.6s ease, box-shadow 0.6s ease, border-color 0.3s ease;
+}
+
+.modal-content.bloqueado {
+  box-shadow: 0 30px 90px rgba(255, 0, 102, 0.24);
+  border-color: rgba(255, 0, 102, 0.3);
+  transform: scale(1);
+}
+
+.modal-content.desbloqueando {
+  box-shadow: 0 30px 90px rgba(72, 255, 132, 0.24);
+  border-color: rgba(72, 255, 132, 0.4);
+  transform: scale(1.02);
+}
+
+.bot-avatar {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 1.25rem;
+  border-radius: 40% 40% 45% 45%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.18), transparent 45%),
+    radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.08), transparent 40%),
+    #111827;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: flutuar 2s ease-in-out infinite alternate;
+}
+
+.bot-avatar.bloqueado {
+  background: radial-gradient(circle at 30% 28%, rgba(255, 79, 106, 0.45), transparent 35%),
+    radial-gradient(circle at 70% 80%, rgba(255, 0, 102, 0.18), transparent 40%),
+    #1c1f27;
+}
+
+.bot-avatar.desbloqueando {
+  background: radial-gradient(circle at 30% 25%, rgba(112, 255, 172, 0.45), transparent 35%),
+    radial-gradient(circle at 70% 80%, rgba(50, 255, 171, 0.18), transparent 40%),
+    #07181d;
+}
+
+.bot-face {
+  width: 92px;
+  height: 92px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.05);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.bot-eye {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+  position: absolute;
+}
+
+.bot-eye.left {
+  left: 22px;
+  top: 30px;
+}
+
+.bot-eye.right {
+  right: 22px;
+  top: 30px;
+}
+
+.bot-mouth {
+  width: 40px;
+  height: 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.75);
+  position: absolute;
+  bottom: 22px;
+}
+
+.modal-copy h2 {
+  font-size: 1.45rem;
+  margin-bottom: 0.75rem;
+  color: #f8fafc;
+}
+
+.modal-copy p {
+  color: rgba(248, 250, 252, 0.8);
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.modal-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.btn-liberar,
+.btn-contato {
+  min-width: 142px;
+  padding: 0.95rem 1.1rem;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-liberar {
+  background: linear-gradient(135deg, #7cfc00, #00ff9f);
+  color: #07181d;
+  box-shadow: 0 18px 35px rgba(124, 252, 0, 0.18);
+}
+
+.btn-liberar:hover {
+  transform: translateY(-1px);
+}
+
+.btn-contato {
+  background: linear-gradient(135deg, #ff2d55, #ff6a88);
+  color: #fff;
+  box-shadow: 0 18px 35px rgba(255, 45, 85, 0.16);
+}
+
+.btn-contato:hover {
+  transform: translateY(-1px);
+}
+
+@keyframes flutuar {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}

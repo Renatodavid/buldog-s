@@ -8,6 +8,8 @@ import CartModal from './components/CartModal'
 import StickyCartBar from './components/StickyCartBar'
 import MenuGallery from './components/MenuGallery'
 import Footer from './components/Footer'
+import AIModalAnimated from './components/AIModalAnimated'
+import { aiCommand } from './aiCommand'
 import { CATEGORIES, PRODUCTS } from './data/menu'
 
 function createCartKey(productId, optionId) {
@@ -19,6 +21,7 @@ export default function App() {
   const [cartItems, setCartItems] = useState([])
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [isCartOpen, setIsCartOpen] = useState(false)
+  const [aiModalConfig, setAiModalConfig] = useState(null)
 
   const filteredProducts = useMemo(() => {
     if (activeCategory === 'all') return PRODUCTS
@@ -91,6 +94,16 @@ export default function App() {
     setCartItems((prev) => prev.filter((item) => item.cartKey !== cartKey))
   }
 
+  function handleRequestWhatsApp() {
+    aiCommand.action({
+      showModal: (modalConfig) => setAiModalConfig(modalConfig),
+    })
+  }
+
+  function closeAIModal() {
+    setAiModalConfig(null)
+  }
+
   return (
     <div className="min-h-screen pb-24 sm:pb-8">
       <Header cartCount={cartCount} onOpenCart={() => setIsCartOpen(true)} />
@@ -129,6 +142,7 @@ export default function App() {
       <MenuGallery />
 
       <Footer />
+      {aiModalConfig && <AIModalAnimated config={aiModalConfig} onClose={closeAIModal} />}
 
       {selectedProduct && (
         <ProductOptionsModal
@@ -145,6 +159,7 @@ export default function App() {
         subtotal={subtotal}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
+        onRequestWhatsApp={handleRequestWhatsApp}
       />
 
       <StickyCartBar

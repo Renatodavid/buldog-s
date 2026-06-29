@@ -1,6 +1,11 @@
 import { formatPrice } from './format'
 
 const WHATSAPP_NUMBER = '5521966803947'
+const SUPPORT_WHATSAPP_NUMBER = '5521987051725'
+
+export function buildWhatsAppIntroUrl(message) {
+  return `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+}
 
 export function buildWhatsAppUrl(cartItems, subtotal) {
   const lines = [

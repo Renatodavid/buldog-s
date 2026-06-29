@@ -1,7 +1,6 @@
 import { X, Minus, Plus, Trash2, MessageCircle } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { formatPrice } from '../utils/format'
-import { buildWhatsAppUrl } from '../utils/whatsapp'
 
 export default function CartModal({
   isOpen,
@@ -10,6 +9,7 @@ export default function CartModal({
   subtotal,
   onUpdateQuantity,
   onRemoveItem,
+  onRequestWhatsApp,
 }) {
   const itemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0)
 
@@ -134,16 +134,15 @@ export default function CartModal({
                   <span className="text-xl font-extrabold text-gray-900">{formatPrice(subtotal)}</span>
                 </div>
 
-                <motion.a
-                  href={buildWhatsAppUrl(cartItems, subtotal)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <motion.button
+                  type="button"
+                  onClick={onRequestWhatsApp}
                   className="flex w-full items-center justify-center gap-2 rounded-2xl bg-green-600 py-4 text-base font-bold text-white shadow-lg transition-colors hover:bg-green-700 focus-visible:outline-none"
                   whileTap={{ scale: 0.98 }}
                 >
                   <MessageCircle className="h-5 w-5" aria-hidden="true" />
                   Enviar Pedido via WhatsApp
-                </motion.a>
+                </motion.button>
               </footer>
             )}
           </motion.aside>
